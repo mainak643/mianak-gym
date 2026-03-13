@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Mainak's personal V-Taper workout program.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🏋️‍♂️</text></svg>">
+<title>MAINAK'S V-TAPER PROGRAM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #050508;
+  --bg2: #08080f;
+  --card: #0d0d1a;
+  --card2: #111120;
+  --border: #1c1c30;
+  --border2: #252540;
+  --accent: #d4ff47;
+  --accent2: #00f0ff;
+  --accent3: #ff4f6d;
+  --purple: #9b6fff;
+  --push: #ff6b35;
+  --pull: #00d4ff;
+  --legs: #a855f7;
+  --hiit: #d4ff47;
+  --rest: #404060;
+  --text: #e8e8f5;
+  --muted: #606080;
+  --muted2: #808098;
+  --glow-y: rgba(212,255,71,0.15);
+  --glow-c: rgba(0,212,255,0.15);
+  --glow-p: rgba(168,85,247,0.15);
+  --glow-o: rgba(255,107,53,0.15);
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'Rajdhani', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  --r: 8px;
+  --r-sm: 4px;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 400;
+  overflow-x: hidden;
+  cursor: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+input, textarea, select, button {
+  cursor: auto !important;
+}
+}
+
+/* ─── CURSOR ─── */
+.cur-dot, .cur-ring {
+  position: fixed; pointer-events: none; z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s;
+  will-change: transform;
+}
+.cur-dot {
+  width: 6px; height: 6px; background: var(--accent);
+  border-radius: 50%;
+}
+.cur-ring {
+  width: 32px; height: 32px;
+  border: 1px solid rgba(212,255,71,0.4);
+  border-radius: 50%;
+  transition: width 0.25s, height 0.25s, border-color 0.25s;
+}
+.cur-ring.big { width: 52px; height: 52px; border-color: rgba(212,255,71,0.15); }
+
+/* ─── NOISE ─── */
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  background-size: 256px;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* ─── PRELOADER ─── */
+.pre {
+  position: fixed; inset: 0; z-index: 99998;
+  background: var(--bg);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 28px;
+  transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+.pre.gone { opacity: 0; visibility: hidden; }
+.pre-logo {
+  font-family: var(--font-display);
+  font-size: clamp(52px, 12vw, 80px);
+  letter-spacing: 0.12em;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.pre-sub {
+  font-family: var(--font-mono);
+  font-size: 10px; letter-spacing: 0.35em;
+  color: var(--muted); text-transform: uppercase;
+}
+.pre-track {
+  width: 160px; height: 1px;
+  background: var(--border2); overflow: hidden; border-radius: 1px;
+}
+.pre-fill {
+  height: 100%; width: 0; background: var(--accent);
+  animation: fillBar 1.9s cubic-bezier(0.16,1,0.3,1) forwards 0.2s;
+}
+@keyframes fillBar { to { width: 100%; } }
+
+/* ─── AMBIENT ─── */
+.ambient {
+  position: fixed; inset: 0; z-index: 1;
+  pointer-events: none; overflow: hidden;
+}
+.orb {
+  position: absolute; border-radius: 50%;
+  filter: blur(100px); will-change: transform;
+}
+.orb1 { width: 60vw; height: 60vw; max-width: 700px; max-height: 700px; top: -20%; right: -15%; background: rgba(212,255,71,0.04); animation: drift 12s ease-in-out infinite; }
+.orb2 { width: 50vw; height: 50vw; max-width: 600px; max-height: 600px; bottom: 10%; left: -20%; background: rgba(0,212,255,0.03); animation: drift 16s ease-in-out infinite reverse; }
+.orb3 { width: 40vw; height: 40vw; max-width: 500px; max-height: 500px; top: 50%; left: 40%; background: rgba(168,85,247,0.025); animation: drift 20s ease-in-out infinite 4s; }
+@keyframes drift {
+  0%,100% { transform: translate(0,0) scale(1); }
+  33% { transform: translate(40px,-30px) scale(1.08); }
+  66% { transform: translate(-20px,40px) scale(0.94); }
+}
+
+/* ─── HERO ─── */
+.hero {
+  position: relative; z-index: 2;
+  min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: max(60px, 10vw) clamp(20px,6vw,80px) clamp(48px,8vw,100px);
+  overflow: hidden;
+}
+
+.hero-grid {
+  position: absolute; inset: 0; z-index: 0;
+  background-image:
+    linear-gradient(rgba(212,255,71,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212,255,71,0.025) 1px, transparent 1px);
+  background-size: clamp(40px,6vw,80px) clamp(40px,6vw,80px);
+  mask-image: linear-gradient(180deg, transparent 0%, black 30%, black 70%, transparent 100%);
+}
+
+.hero-bg-v {
+  position: absolute; right: -2vw; top: 50%; transform: translateY(-50%);
+  font-family: var(--font-display);
+  font-size: clamp(180px,32vw,520px);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(212,255,71,0.045);
+  z-index: 0;
+  user-select: none;
+  animation: vPulse 8s ease-in-out infinite;
+}
+@keyframes vPulse {
+  0%,100% { -webkit-text-stroke-color: rgba(212,255,71,0.045); }
+  50% { -webkit-text-stroke-color: rgba(212,255,71,0.09); }
+}
+
+.hero-eyebrow {
+  position: relative; z-index: 2;
+  display: flex; align-items: center; gap: 12px;
+  font-family: var(--font-mono);
+  font-size: clamp(9px,1.2vw,11px);
+  letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: clamp(16px,3vw,28px);
+  opacity: 0; transform: translateY(20px);
+  transition: all 0.8s cubic-bezier(0.16,1,0.3,1) 2.1s;
+}
+.hero-eyebrow .line { width: 36px; height: 1px; background: var(--accent); flex-shrink: 0; }
+.hero-eyebrow.in { opacity: 1; transform: none; }
+
+.hero-h1 {
+  position: relative; z-index: 2;
+  font-family: var(--font-display);
+  font-size: clamp(56px,11vw,160px);
+  line-height: 0.88;
+  letter-spacing: 0.015em;
+  margin-bottom: clamp(20px,4vw,40px);
+  opacity: 0; transform: translateY(30px);
+  transition: all 0.9s cubic-bezier(0.16,1,0.3,1) 2.25s;
+}
+.hero-h1.in { opacity: 1; transform: none; }
+.hero-h1 .grad {
+  background: linear-gradient(135deg, var(--accent) 0%, #b8ff00 45%, var(--accent2) 100%);
+  background-size: 200%;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  animation: gShift 5s ease-in-out infinite 3s;
+}
+@keyframes gShift {
+  0%,100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.hero-pills {
+  position: relative; z-index: 2;
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-bottom: clamp(28px,5vw,52px);
+  opacity: 0; transform: translateY(20px);
+  transition: all 0.8s cubic-bezier(0.16,1,0.3,1) 2.4s;
+}
+.hero-pills.in { opacity: 1; transform: none; }
+
+.pill {
+  padding: 7px 16px;
+  border: 1px solid var(--border2);
+  background: rgba(255,255,255,0.025);
+  font-family: var(--font-body);
+  font-size: clamp(11px,1.4vw,13px);
+  font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted2);
+  border-radius: 100px;
+  backdrop-filter: blur(8px);
+  transition: all 0.3s;
+}
+.pill.lit { border-color: rgba(212,255,71,0.35); color: var(--accent); background: rgba(212,255,71,0.06); }
+.pill:hover { border-color: rgba(212,255,71,0.4); color: var(--text); transform: translateY(-2px); }
+
+.hero-cta {
+  position: relative; z-index: 2;
+  display: flex; flex-wrap: wrap; gap: 12px;
+  opacity: 0; transform: translateY(20px);
+  transition: all 0.8s cubic-bezier(0.16,1,0.3,1) 2.55s;
+}
+.hero-cta.in { opacity: 1; transform: none; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: clamp(12px,2vw,16px) clamp(20px,3vw,32px);
+  font-family: var(--font-mono);
+  font-size: clamp(10px,1.3vw,12px);
+  letter-spacing: 0.2em; text-transform: uppercase;
+  text-decoration: none; border-radius: var(--r-sm);
+  cursor: none; border: none; outline: none;
+  transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
+  position: relative; overflow: hidden;
+}
+.btn::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.12), transparent);
+  opacity: 0; transition: opacity 0.3s;
+}
+.btn:hover::before { opacity: 1; }
+.btn-prime {
+  background: linear-gradient(135deg, var(--accent), #aeff00);
+  color: #050508;
+  box-shadow: 0 0 32px rgba(212,255,71,0.25), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+.btn-prime:hover { transform: translateY(-3px); box-shadow: 0 8px 48px rgba(212,255,71,0.35); }
+.btn-ghost {
+  border: 1px solid var(--border2); color: var(--muted2);
+  background: rgba(255,255,255,0.02);
+  backdrop-filter: blur(8px);
+}
+.btn-ghost:hover { border-color: rgba(212,255,71,0.4); color: var(--accent); transform: translateY(-3px); }
+
+.hero-scroll {
+  position: absolute; bottom: clamp(20px,4vw,40px); left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.3em;
+  color: var(--muted); text-transform: uppercase;
+  animation: scrollBounce 2.5s ease-in-out infinite 3.5s;
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+@keyframes scrollBounce {
+  0% { opacity: 0; transform: translateX(-50%) translateY(0); }
+  10% { opacity: 1; }
+  80% { opacity: 1; }
+  90%,100% { opacity: 1; transform: translateX(-50%) translateY(6px); }
+}
+.hero-scroll::after {
+  content: ''; width: 1px; height: 36px;
+  background: linear-gradient(180deg, var(--accent), transparent);
+}
+
+/* ─── SECTION BASE ─── */
+section {
+  position: relative; z-index: 2;
+  padding: clamp(60px,10vw,120px) clamp(20px,6vw,80px);
+}
+.s-label {
+  font-family: var(--font-mono);
+  font-size: clamp(9px,1.1vw,11px); letter-spacing: 0.35em;
+  text-transform: uppercase; color: var(--accent);
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 10px;
+}
+.s-label::before { content: ''; width: 20px; height: 1px; background: var(--accent); }
+.s-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px,6vw,80px);
+  letter-spacing: 0.04em; line-height: 0.95;
+  margin-bottom: clamp(32px,5vw,60px);
+}
+
+/* ─── REVEAL ─── */
+.rv { opacity: 0; transform: translateY(36px); transition: all 0.85s cubic-bezier(0.16,1,0.3,1); }
+.rv.d1 { transition-delay: 0.1s; }
+.rv.d2 { transition-delay: 0.2s; }
+.rv.d3 { transition-delay: 0.3s; }
+.rv.d4 { transition-delay: 0.4s; }
+.rv.on { opacity: 1; transform: none; }
+
+/* ─── OVERVIEW ─── */
+.overview { background: var(--bg2); border-top: 1px solid var(--border); }
+
+.ov-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px,100%), 1fr));
+  gap: 1px; background: var(--border);
+  border-radius: var(--r); overflow: hidden;
+  border: 1px solid var(--border);
+  margin-bottom: clamp(40px,6vw,80px);
+}
+.ov-c {
+  background: var(--card); padding: clamp(24px,4vw,40px) clamp(20px,3vw,30px);
+  position: relative; overflow: hidden;
+  transition: background 0.35s, transform 0.35s;
+}
+.ov-c:hover { background: #151527; transform: scale(1.015); z-index: 2; }
+.ov-c::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.ov-c:hover::after { transform: scaleX(1); }
+.ov-icon { font-size: 28px; margin-bottom: 14px; }
+.ov-lbl {
+  font-family: var(--font-mono); font-size: 10px;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 8px;
+}
+.ov-val {
+  font-family: var(--font-body); font-size: clamp(16px,2vw,20px);
+  font-weight: 600; line-height: 1.35; color: var(--text);
+}
+.ov-val span { color: var(--accent); }
+
+/* ─── SCHEDULE ─── */
+.sched-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 0 clamp(-20px,-6vw,-80px);
+  padding: 0 clamp(20px,6vw,80px);
+  scrollbar-width: none;
+}
+.sched-wrap::-webkit-scrollbar { display: none; }
+.schedule {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(110px, 1fr));
+  gap: 8px;
+  min-width: max-content;
+  width: 100%;
+  padding-bottom: 8px;
+}
+.d-card {
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: clamp(16px,2.5vw,28px) clamp(10px,1.5vw,16px);
+  text-align: center;
+  background: rgba(255,255,255,0.01);
+  backdrop-filter: blur(4px);
+  transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+  cursor: default;
+  position: relative; overflow: hidden;
+}
+.d-card::before {
+  content: ''; position: absolute; inset: 0; border-radius: var(--r);
+  opacity: 0; transition: opacity 0.3s;
+}
+.d-card:hover { transform: translateY(-8px); }
+.d-card:hover::before { opacity: 1; }
+.push-d::before { background: radial-gradient(ellipse at 50% 100%, rgba(255,107,53,0.12), transparent 70%); }
+.pull-d::before { background: radial-gradient(ellipse at 50% 100%, rgba(0,212,255,0.12), transparent 70%); }
+.legs-d::before { background: radial-gradient(ellipse at 50% 100%, rgba(168,85,247,0.12), transparent 70%); }
+.hiit-d::before { background: radial-gradient(ellipse at 50% 100%, rgba(212,255,71,0.12), transparent 70%); }
+
+.push-d:hover { border-color: var(--push); box-shadow: 0 12px 40px rgba(255,107,53,0.18); }
+.pull-d:hover { border-color: var(--pull); box-shadow: 0 12px 40px rgba(0,212,255,0.18); }
+.legs-d:hover { border-color: var(--legs); box-shadow: 0 12px 40px rgba(168,85,247,0.18); }
+.hiit-d:hover { border-color: var(--hiit); box-shadow: 0 12px 40px rgba(212,255,71,0.18); }
+.rest-d:hover { border-color: var(--rest); }
+
+.d-name {
+  font-family: var(--font-mono); font-size: 9px;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 12px;
+}
+.d-type {
+  font-family: var(--font-display);
+  font-size: clamp(20px,2.5vw,28px); letter-spacing: 0.04em;
+  line-height: 1.1; margin-bottom: 6px;
+  position: relative; z-index: 1;
+}
+.push-d .d-type { color: var(--push); }
+.pull-d .d-type { color: var(--pull); }
+.legs-d .d-type { color: var(--legs); }
+.hiit-d .d-type { color: var(--hiit); }
+.rest-d .d-type { color: var(--rest); }
+
+.d-sub {
+  font-family: var(--font-body); font-size: 11px; font-weight: 500;
+  letter-spacing: 0.06em; color: var(--muted); position: relative; z-index: 1;
+}
+
+/* ─── WORKOUTS ─── */
+.workouts { background: var(--bg); }
+
+/* MOBILE NAV */
+.mob-tabs {
+  display: none;
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+  background: rgba(8,8,15,0.95);
+  backdrop-filter: blur(20px) saturate(1.5);
+  border-top: 1px solid var(--border2);
+  padding: 0 0 env(safe-area-inset-bottom,0);
+}
+.mob-tabs-inner {
+  display: flex; overflow-x: auto; scrollbar-width: none;
+}
+.mob-tabs-inner::-webkit-scrollbar { display: none; }
+.mob-tab {
+  flex: 1; min-width: 80px;
+  padding: 12px 8px;
+  background: none; border: none;
+  font-family: var(--font-mono); font-size: 9px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted); cursor: pointer;
+  transition: color 0.2s; white-space: nowrap;
+  border-top: 2px solid transparent; margin-top: -1px;
+}
+.mob-tab.push.on { color: var(--push); border-top-color: var(--push); }
+.mob-tab.pull.on { color: var(--pull); border-top-color: var(--pull); }
+.mob-tab.legs.on { color: var(--legs); border-top-color: var(--legs); }
+.mob-tab.hiit.on { color: var(--hiit); border-top-color: var(--hiit); }
+
+/* DESKTOP TABS */
+.desk-tabs {
+  display: flex; gap: 4px; flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: clamp(24px,4vw,44px);
+}
+.dtab {
+  padding: clamp(10px,1.5vw,14px) clamp(16px,2.5vw,28px);
+  font-family: var(--font-mono); font-size: clamp(9px,1.1vw,11px);
+  letter-spacing: 0.15em; text-transform: uppercase;
+  background: none; border: none; border-bottom: 2px solid transparent;
+  margin-bottom: -1px; cursor: none; color: var(--muted);
+  transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
+}
+.dtab:hover { color: var(--text); background: rgba(255,255,255,0.02); }
+.dtab.push.on { color: var(--push); border-bottom-color: var(--push); }
+.dtab.pull.on { color: var(--pull); border-bottom-color: var(--pull); }
+.dtab.legs.on { color: var(--legs); border-bottom-color: var(--legs); }
+.dtab.hiit.on { color: var(--hiit); border-bottom-color: var(--hiit); }
+
+/* PANEL */
+.panel { display: none; animation: panelIn 0.45s cubic-bezier(0.16,1,0.3,1); }
+.panel.on { display: block; }
+@keyframes panelIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+.w-header {
+  display: flex; flex-wrap: wrap; align-items: flex-end;
+  justify-content: space-between; gap: 16px;
+  margin-bottom: clamp(20px,3.5vw,40px);
+}
+.w-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px,5.5vw,64px);
+  letter-spacing: 0.04em; line-height: 1;
+}
+.w-title small {
+  display: block;
+  font-family: var(--font-mono); font-size: clamp(9px,1.1vw,11px);
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 6px; font-weight: 400;
+}
+.ct-push { color: var(--push); text-shadow: 0 0 50px rgba(255,107,53,0.2); }
+.ct-pull { color: var(--pull); text-shadow: 0 0 50px rgba(0,212,255,0.2); }
+.ct-legs { color: var(--legs); text-shadow: 0 0 50px rgba(168,85,247,0.2); }
+.ct-hiit { color: var(--hiit); text-shadow: 0 0 50px rgba(212,255,71,0.2); }
+
+/* EX TABLE */
+.ex-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.ex-table {
+  width: 100%; min-width: 400px;
+  border-collapse: collapse;
+  margin-bottom: clamp(16px,2.5vw,28px);
+}
+.ex-table thead th {
+  font-family: var(--font-mono); font-size: 9px;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--muted); padding: 0 16px 14px;
+  text-align: left; border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.ex-table thead th:last-child { text-align: right; }
+.ex-table tbody tr {
+  border-bottom: 1px solid rgba(255,255,255,0.025);
+  transition: background 0.25s, transform 0.25s;
+}
+.ex-table tbody tr:hover { background: rgba(255,255,255,0.025); transform: translateX(4px); }
+.ex-table tbody td {
+  padding: clamp(14px,2vw,20px) 16px;
+  font-size: clamp(14px,1.6vw,16px); color: var(--text); font-weight: 500;
+}
+.ex-table tbody td:last-child { text-align: right; }
+.ex-num {
+  font-family: var(--font-mono); font-size: 10px;
+  color: var(--muted); margin-right: 12px;
+}
+.badge {
+  display: inline-block; padding: 5px 12px;
+  border-radius: 100px;
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.04em; font-weight: 700;
+  white-space: nowrap;
+  transition: transform 0.2s;
+}
+tr:hover .badge { transform: scale(1.04); }
+.b-push { background: rgba(255,107,53,0.1); color: var(--push); border: 1px solid rgba(255,107,53,0.2); }
+.b-pull { background: rgba(0,212,255,0.1); color: var(--pull); border: 1px solid rgba(0,212,255,0.2); }
+.b-legs { background: rgba(168,85,247,0.1); color: var(--legs); border: 1px solid rgba(168,85,247,0.2); }
+.b-hiit { background: rgba(212,255,71,0.1); color: var(--hiit); border: 1px solid rgba(212,255,71,0.2); }
+
+.core-block {
+  display: flex; align-items: center; gap: 16px;
+  border: 1px solid var(--border2);
+  border-radius: var(--r); padding: clamp(16px,2.5vw,24px) clamp(16px,2.5vw,24px);
+  background: linear-gradient(135deg, rgba(212,255,71,0.03), rgba(0,212,255,0.025));
+  position: relative; overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.core-block::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+  background: linear-gradient(180deg, var(--accent), var(--accent2));
+}
+.core-block:hover { border-color: rgba(212,255,71,0.3); transform: translateY(-2px); }
+.core-icon { font-size: 18px; flex-shrink: 0; }
+.core-ttl {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 4px;
+}
+.core-txt { font-size: clamp(13px,1.5vw,15px); color: var(--muted2); font-weight: 500; }
+
+/* ─── HIIT ─── */
+.hiit-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(130px,100%), 1fr));
+  gap: 12px; margin-bottom: clamp(28px,4vw,44px);
+}
+.h-stat {
+  border: 1px solid var(--border); border-radius: var(--r);
+  padding: clamp(20px,3vw,32px) 16px; text-align: center;
+  background: var(--card); position: relative; overflow: hidden;
+  transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
+}
+.h-stat::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(212,255,71,0.06), transparent 65%);
+  opacity: 0; transition: opacity 0.3s;
+}
+.h-stat:hover { border-color: rgba(212,255,71,0.4); transform: translateY(-5px); box-shadow: 0 12px 40px rgba(212,255,71,0.1); }
+.h-stat:hover::before { opacity: 1; }
+.h-num {
+  font-family: var(--font-display); font-size: clamp(40px,6vw,58px);
+  color: var(--hiit); line-height: 1; margin-bottom: 8px;
+  text-shadow: 0 0 30px rgba(212,255,71,0.2);
+  position: relative; z-index: 1;
+}
+.h-lbl {
+  font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--muted); position: relative; z-index: 1;
+}
+
+.interval-row {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin-bottom: 16px;
+}
+.iv {
+  width: clamp(28px,4.5vw,44px); height: clamp(28px,4.5vw,44px);
+  border-radius: var(--r-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-size: clamp(8px,1vw,11px);
+  font-weight: 700; color: #050508;
+  background: linear-gradient(135deg, var(--accent), #aaff00);
+  box-shadow: 0 2px 12px rgba(212,255,71,0.2);
+  animation: ivIn 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+  transition: transform 0.2s;
+}
+.iv:hover { transform: scale(1.18) rotate(4deg); }
+.iv.riv {
+  background: var(--border); color: var(--muted); box-shadow: none;
+}
+@keyframes ivIn {
+  from { opacity: 0; transform: scale(0.4) rotate(-15deg); }
+  to { opacity: 1; transform: none; }
+}
+.iv-legend {
+  display: flex; gap: 16px; margin-top: 8px;
+}
+.iv-lbl {
+  display: flex; align-items: center; gap: 7px;
+  font-family: var(--font-mono); font-size: 9px;
+  letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase;
+}
+.iv-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+/* ─── VOLUME ─── */
+.volume { background: var(--bg2); border-top: 1px solid var(--border); }
+
+.vol-list { display: flex; flex-direction: column; gap: clamp(10px,1.5vw,16px); max-width: 680px; }
+.vol-row {
+  display: grid;
+  grid-template-columns: clamp(90px,14vw,130px) 1fr clamp(32px,5vw,52px);
+  align-items: center; gap: clamp(10px,1.5vw,18px);
+  padding: 4px 0;
+  transition: transform 0.25s;
+}
+.vol-row:hover { transform: translateX(8px); }
+.vm {
+  font-family: var(--font-mono); font-size: clamp(10px,1.2vw,13px);
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted2);
+  transition: color 0.2s;
+}
+.vol-row:hover .vm { color: var(--text); }
+.vt { height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+.vf {
+  height: 100%; border-radius: 4px; width: 0;
+  transition: width 1.5s cubic-bezier(0.16,1,0.3,1);
+  position: relative;
+}
+.vf::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25) 50%, transparent);
+  background-size: 200% 100%;
+  animation: shine 2.5s ease-in-out infinite;
+}
+@keyframes shine { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+.vf.chest { background: linear-gradient(90deg, var(--push), #ff9a6e); }
+.vf.back { background: linear-gradient(90deg, var(--pull), #7af8ff); }
+.vf.shoulders { background: linear-gradient(90deg, #ffd23a, var(--push)); }
+.vf.biceps { background: linear-gradient(90deg, var(--legs), #d4a8ff); }
+.vf.triceps { background: linear-gradient(90deg, #ff6b6b, #ff9a6e); }
+.vf.quads { background: linear-gradient(90deg, var(--accent), #b2ff00); }
+.vf.hams { background: linear-gradient(90deg, #a8ff78, #78ffd6); }
+.vf.glutes { background: linear-gradient(90deg, #ffb347, #ffd23a); }
+.vf.calves { background: linear-gradient(90deg, #56ccf2, #2f80ed); }
+.vn {
+  font-family: var(--font-display); font-size: clamp(22px,3vw,30px);
+  color: var(--text); text-align: right;
+  transition: all 0.2s;
+}
+.vol-row:hover .vn { color: var(--accent); transform: scale(1.08); }
+
+/* ─── PROGRESSION ─── */
+.progression { background: var(--bg); }
+
+.prog-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px; margin-bottom: clamp(36px,5vw,60px);
+}
+.pw {
+  border: 1px solid var(--border); border-radius: var(--r);
+  padding: clamp(20px,2.5vw,36px) clamp(12px,1.5vw,20px); text-align: center;
+  background: var(--card); position: relative; overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.pw::before {
+  content: ''; position: absolute; inset: 0; opacity: 0; transition: opacity 0.3s;
+}
+.pw:hover { transform: translateY(-8px); }
+.pw:hover::before { opacity: 1; }
+.pw-n {
+  font-family: var(--font-display);
+  font-size: clamp(38px,5vw,58px); line-height: 1;
+  margin-bottom: 6px; position: relative; z-index: 1;
+}
+.pw-l {
+  font-family: var(--font-mono); font-size: clamp(8px,1vw,10px);
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 14px; position: relative; z-index: 1;
+}
+.pw-rpe {
+  display: inline-block; padding: 5px 14px; border-radius: 100px;
+  font-family: var(--font-mono); font-size: clamp(9px,1vw,11px);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  position: relative; z-index: 1;
+}
+.pw-p {
+  font-size: clamp(10px,1.2vw,12px); color: var(--muted);
+  margin-top: 14px; line-height: 1.55;
+  font-family: var(--font-body); position: relative; z-index: 1; font-weight: 400;
+}
+
+.pw-1::before { background: radial-gradient(circle at 50% 0%, rgba(212,255,71,0.05), transparent); }
+.pw-1 { border-color: rgba(212,255,71,0.15); }
+.pw-1 .pw-n { color: rgba(212,255,71,0.4); }
+.pw-1 .pw-rpe { background: rgba(212,255,71,0.08); color: rgba(212,255,71,0.5); }
+.pw-1:hover { box-shadow: 0 12px 40px rgba(212,255,71,0.08); }
+
+.pw-2::before { background: radial-gradient(circle at 50% 0%, rgba(212,255,71,0.08), transparent); }
+.pw-2 { border-color: rgba(212,255,71,0.22); }
+.pw-2 .pw-n { color: rgba(212,255,71,0.6); }
+.pw-2 .pw-rpe { background: rgba(212,255,71,0.12); color: rgba(212,255,71,0.75); }
+.pw-2:hover { box-shadow: 0 12px 40px rgba(212,255,71,0.12); }
+
+.pw-3::before { background: radial-gradient(circle at 50% 0%, rgba(212,255,71,0.1), transparent); }
+.pw-3 { border-color: rgba(212,255,71,0.35); }
+.pw-3 .pw-n { color: rgba(212,255,71,0.85); }
+.pw-3 .pw-rpe { background: rgba(212,255,71,0.18); color: var(--accent); }
+.pw-3:hover { box-shadow: 0 12px 40px rgba(212,255,71,0.15); }
+
+.pw-4 { border-color: var(--accent); background: rgba(212,255,71,0.025); }
+.pw-4::before { background: radial-gradient(circle at 50% 0%, rgba(212,255,71,0.12), transparent); }
+.pw-4 .pw-n { color: var(--accent); text-shadow: 0 0 30px rgba(212,255,71,0.3); }
+.pw-4 .pw-rpe { background: rgba(212,255,71,0.22); color: var(--accent); }
+.pw-4:hover { box-shadow: 0 12px 40px rgba(212,255,71,0.2); }
+
+.pw-5 .pw-n { color: var(--muted); }
+.pw-5 .pw-rpe { background: var(--border); color: var(--muted); }
+
+.deload {
+  border: 1px solid var(--border); border-radius: var(--r);
+  padding: clamp(28px,4vw,48px); background: var(--card2);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(160px,100%), 1fr));
+  gap: clamp(24px,3vw,36px);
+  position: relative; overflow: hidden;
+}
+.deload::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--muted), transparent);
+}
+.dl-lbl {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 8px;
+}
+.dl-val {
+  font-family: var(--font-display); font-size: clamp(32px,4.5vw,48px);
+  color: var(--muted2); line-height: 1; transition: color 0.3s;
+}
+.deload > div:hover .dl-val { color: var(--text); }
+.dl-note { font-size: 12px; color: var(--muted); margin-top: 8px; font-family: var(--font-body); font-weight: 400; }
+
+/* ─── DIVIDER ─── */
+.hr {
+  height: 1px; position: relative; z-index: 2;
+  background: linear-gradient(90deg, transparent, var(--border) 20%, var(--border) 80%, transparent);
+}
+.hr::before {
+  content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 100px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent2), transparent);
+  filter: blur(1px);
+}
+
+/* ─── FOOTER ─── */
+footer {
+  position: relative; z-index: 2;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  padding: clamp(32px,5vw,60px) clamp(20px,6vw,80px);
+  display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 12px;
+}
+footer::before {
+  content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 280px; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212,255,71,0.35), transparent);
+}
+.foot-brand {
+  font-family: var(--font-display); font-size: clamp(20px,3vw,28px);
+  letter-spacing: 0.08em;
+}
+.foot-brand span {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.foot-sub {
+  font-family: var(--font-mono); font-size: clamp(8px,1vw,10px);
+  letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted);
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .prog-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 640px) {
+  body { cursor: auto; }
+  .cur-dot, .cur-ring { display: none; }
+  * { cursor: auto !important; }
+  .desk-tabs { display: none; }
+  .mob-tabs { display: flex; flex-direction: column; }
+  section { padding-bottom: 100px; }
+  .prog-grid { grid-template-columns: repeat(2, 1fr); }
+  .vol-row { grid-template-columns: clamp(70px,22vw,90px) 1fr 36px; }
+}
+
+/* Skip link styles */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  z-index: 100000;
+  background: var(--accent2);
+  color: #050508;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+.skip-link:focus {
+  left: 16px;
+  top: 16px;
+  width: auto;
+  height: auto;
+  outline: 2px solid var(--accent);
+}
+}
+@media (max-width: 420px) {
+  .prog-grid { grid-template-columns: 1fr 1fr; }
+  .hero-h1 { font-size: clamp(48px,13vw,70px); }
+}
+</style>
+</head>
+
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- Preloader -->
+<div class="pre" id="pre">
+  <div class="pre-logo">V-TAPER</div>
+  <div class="pre-sub">Loading your program</div>
+  <div class="pre-track"><div class="pre-fill"></div></div>
+</div>
+
+<!-- Ambient -->
+<div class="ambient">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+</div>
+
+<!-- Cursor -->
+<div class="cur-dot" id="cd"></div>
+<div class="cur-ring" id="cr"></div>
+
+<!-- HERO -->
+<main id="main-content" role="main" tabindex="-1">
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-bg-v">V</div>
+
+  <div class="hero-eyebrow" id="he">
+    <span class="line"></span>
+    5-Day PPL Split · Aesthetic Focus
+  </div>
+  <h1 class="hero-h1" id="hh1">
+    MAINAK'S<br>
+    V-TAPER<br>
+    <span class="grad">PROGRAM</span>
+  </h1>
+  <div class="hero-pills" id="hp">
+    <span class="pill lit">PPLPP Split</span>
+    <span class="pill">Wide Shoulders</span>
+    <span class="pill">Wide Back</span>
+    <span class="pill">Lean Waist</span>
+    <span class="pill">4-Week Cycle + Deload</span>
+  </div>
+  <div class="hero-cta" id="hc">
+    <a href="#workouts" class="btn btn-prime">View Program ↓</a>
+    <a href="#volume" class="btn btn-ghost">Volume Stats</a>
+    <a href="#progression" class="btn btn-ghost">Progression</a>
+  </div>
+
+  <div class="hero-scroll">Scroll</div>
+  </div>
+
+<!-- OVERVIEW -->
+<section class="overview" id="overview" aria-label="Program Overview">
+  <div class="s-label rv">Program Overview</div>
+  <div class="s-title rv d1">THE BLUEPRINT</div>
+
+  <div class="ov-grid rv d2">
+    <div class="ov-c">
+      <div class="ov-icon">⚡</div>
+      <div class="ov-lbl">Split</div>
+      <div class="ov-val">Push · Pull<br><span>Legs · Push · Pull</span></div>
+    </div>
+    <div class="ov-c">
+      <div class="ov-icon">🎯</div>
+      <div class="ov-lbl">Goal</div>
+      <div class="ov-val">Aesthetic<br><span>V-Taper Physique</span></div>
+    </div>
+    <div class="ov-c">
+      <div class="ov-icon">📈</div>
+      <div class="ov-lbl">Method</div>
+      <div class="ov-val">Compound First<br><span>+ Hypertrophy Isolation</span></div>
+    </div>
+    <div class="ov-c">
+      <div class="ov-icon">🔄</div>
+      <div class="ov-lbl">Cycle</div>
+      <div class="ov-val">4 Weeks Build<br><span>+ Week 5 Deload</span></div>
+    </div>
+    <div class="ov-c">
+      <div class="ov-icon">🧱</div>
+      <div class="ov-lbl">Core Training</div>
+      <div class="ov-val">3 Sessions<br><span>Per Week</span></div>
+    </div>
+  </div>
+
+  <div class="s-label rv">Weekly Schedule</div>
+  <div class="sched-wrap rv d1">
+    <div class="schedule">
+      <div class="d-card push-d"><div class="d-name">Monday</div><div class="d-type">PUSH A</div><div class="d-sub">Chest Focus</div></div>
+      <div class="d-card pull-d"><div class="d-name">Tuesday</div><div class="d-type">PULL A</div><div class="d-sub">Back Width</div></div>
+      <div class="d-card legs-d"><div class="d-name">Wednesday</div><div class="d-type">LEGS</div><div class="d-sub">Full Lower</div></div>
+      <div class="d-card push-d"><div class="d-name">Thursday</div><div class="d-type">PUSH B</div><div class="d-sub">Shoulder Focus</div></div>
+      <div class="d-card pull-d"><div class="d-name">Friday</div><div class="d-type">PULL B</div><div class="d-sub">Back Thickness</div></div>
+      <div class="d-card hiit-d"><div class="d-name">Saturday</div><div class="d-type">HIIT</div><div class="d-sub">Home Cardio</div></div>
+      <div class="d-card rest-d"><div class="d-name">Sunday</div><div class="d-type">REST</div><div class="d-sub">Recovery</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- WORKOUTS -->
+<section class="workouts" id="workouts" aria-label="Daily Workouts">
+  <div class="s-label rv">Daily Workouts</div>
+  <div class="s-title rv d1">TRAINING DAYS</div>
+
+  <!-- Desktop Tabs -->
+  <div class="desk-tabs rv d2" role="tablist" aria-label="Workout Days">
+    <button class="dtab push on" onclick="sw('push-a',this)" role="tab" aria-selected="true" tabindex="0">Day 1 — Push A</button>
+    <button class="dtab pull" onclick="sw('pull-a',this)" role="tab" aria-selected="false" tabindex="-1">Day 2 — Pull A</button>
+    <button class="dtab legs" onclick="sw('legs',this)" role="tab" aria-selected="false" tabindex="-1">Day 3 — Legs</button>
+    <button class="dtab push" onclick="sw('push-b',this)" role="tab" aria-selected="false" tabindex="-1">Day 4 — Push B</button>
+    <button class="dtab pull" onclick="sw('pull-b',this)" role="tab" aria-selected="false" tabindex="-1">Day 5 — Pull B</button>
+    <button class="dtab hiit" onclick="sw('hiit',this)" role="tab" aria-selected="false" tabindex="-1">Day 6 — HIIT</button>
+  </div>
+
+  <!-- PUSH A -->
+  <div class="panel on" id="p-push-a">
+    <div class="w-header">
+      <div class="w-title ct-push"><small>Day 1 · Monday</small>PUSH A — CHEST FOCUS</div>
+    </div>
+    <div class="ex-wrap">
+      <table class="ex-table">
+        <thead><tr><th>#</th><th>Exercise</th><th>Sets × Reps</th></tr></thead>
+        <tbody>
+          <tr><td><span class="ex-num">01</span></td><td>Incline Bench Press (BB)</td><td><span class="badge b-push">4 × 6–8</span></td></tr>
+          <tr><td><span class="ex-num">02</span></td><td>Flat Bench Press (BB)</td><td><span class="badge b-push">3 × 8–10</span></td></tr>
+          <tr><td><span class="ex-num">03</span></td><td>Dumbbell Press</td><td><span class="badge b-push">3 × 10–12</span></td></tr>
+          <tr><td><span class="ex-num">04</span></td><td>Incline Cable Fly</td><td><span class="badge b-push">3 × 12–15</span></td></tr>
+          <tr><td><span class="ex-num">05</span></td><td>Cable Lateral Raise</td><td><span class="badge b-push">3 × 15–20</span></td></tr>
+          <tr><td><span class="ex-num">06</span></td><td>Overhead Cable Extension</td><td><span class="badge b-push">3 × 10–12</span></td></tr>
+          <tr><td><span class="ex-num">07</span></td><td>Cable Pushdown (V-Bar)</td><td><span class="badge b-push">2 × 10–12</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="core-block"><div class="core-icon">⬡</div><div><div class="core-ttl">Core Finisher</div><div class="core-txt">Ab Wheel Rollout — 3 × 8–12</div></div></div>
+  </div>
+
+  <!-- PULL A -->
+  <div class="panel" id="p-pull-a">
+    <div class="w-header">
+      <div class="w-title ct-pull"><small>Day 2 · Tuesday</small>PULL A — BACK WIDTH</div>
+    </div>
+    <div class="ex-wrap">
+      <table class="ex-table">
+        <thead><tr><th>#</th><th>Exercise</th><th>Sets × Reps</th></tr></thead>
+        <tbody>
+          <tr><td><span class="ex-num">01</span></td><td>Pull-Ups</td><td><span class="badge b-pull">3 × 6–10</span></td></tr>
+          <tr><td><span class="ex-num">02</span></td><td>Seated Cable Row</td><td><span class="badge b-pull">3 × 10–12</span></td></tr>
+          <tr><td><span class="ex-num">03</span></td><td>Straight-Arm Pulldown</td><td><span class="badge b-pull">3 × 12–15</span></td></tr>
+          <tr><td><span class="ex-num">04</span></td><td>Face Pull</td><td><span class="badge b-pull">3 × 15–20</span></td></tr>
+          <tr><td><span class="ex-num">05</span></td><td>Incline Dumbbell Curl</td><td><span class="badge b-pull">3 × 10–12</span></td></tr>
+          <tr><td><span class="ex-num">06</span></td><td>Hammer Curl (DB)</td><td><span class="badge b-pull">2 × 10–12</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="core-block"><div class="core-icon">⬡</div><div><div class="core-ttl">Core Finisher</div><div class="core-txt">Pallof Press — 3 × 12 each side</div></div></div>
+  </div>
+
+  <!-- LEGS -->
+  <div class="panel" id="p-legs">
+    <div class="w-header">
+      <div class="w-title ct-legs"><small>Day 3 · Wednesday</small>LEGS — FULL LOWER BODY</div>
+    </div>
+    <div class="ex-wrap">
+      <table class="ex-table">
+        <thead><tr><th>#</th><th>Exercise</th><th>Sets × Reps</th></tr></thead>
+        <tbody>
+          <tr><td><span class="ex-num">01</span></td><td>High-Bar Back Squat</td><td><span class="badge b-legs">3 × 6–8</span></td></tr>
+          <tr><td><span class="ex-num">02</span></td><td>Hack Squat</td><td><span class="badge b-legs">3 × 8–10</span></td></tr>
+          <tr><td><span class="ex-num">03</span></td><td>Leg Extension</td><td><span class="badge b-legs">2 × 12–15</span></td></tr>
+          <tr><td><span class="ex-num">04</span></td><td>Romanian Deadlift</td><td><span class="badge b-legs">3 × 8–10</span></td></tr>
+          <tr><td><span class="ex-num">05</span></td><td>Seated Leg Curl</td><td><span class="badge b-legs">2 × 10–12</span></td></tr>
+          <tr><td><span class="ex-num">06</span></td><td>Barbell Hip Thrust</td><td><span class="badge b-legs">3 × 10–12</span></td></tr>
+          <tr><td><span class="ex-num">07</span></td><td>Abductor Machine</td><td><span class="badge b-legs">2 × 12–15</span></td></tr>
+          <tr><td><span class="ex-num">08</span></td><td>Standing Calf Raise</td><td><span class="badge b-legs">3 × 12–15</span></td></tr>
+          <tr><td><span class="ex-num">09</span></td><td>Seated Calf Raise</td><td><span class="badge b-legs">2 × 15–20</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="core-block"><div class="core-icon">⬡</div><div><div class="core-ttl">Core Finisher</div><div class="core-txt">Hanging Leg Raise — 3 × 10–15</div></div></div>
+  </div>
+
+  <!-- PUSH B -->
+  <div class="panel" id="p-push-b">
+    <div class="w-header">
+      <div class="w-title ct-push"><small>Day 4 · Thursday</small>PUSH B — SHOULDER FOCUS</div>
+    </div>
+    <div class="ex-wrap">
+      <table class="ex-table">
+        <thead><tr><th>#</th><th>Exercise</th><th>Sets × Reps</th></tr></thead>
+        <tbody>
+          <tr><td><span class="ex-num">01</span></td><td>Barbell Overhead Press</td><td><span class="badge b-push">3 × 6–8</span></td></tr>
+          <tr><td><span class="ex-num">02</span></td><td>Incline Smith Press</td><td><span class="badge b-push">3 × 8–10</span></td></tr>
+          <tr><td><span class="ex-num">03</span></td><td>Machine Lateral Raise</td><td><span class="badge b-push">4 × 12–15</span></td></tr>
+          <tr><td><span class="ex-num">04</span></td><td>Pec Deck</td><td><span class="badge b-push">3 × 12–15</span></td></tr>
+          <tr><td><span class="ex-num">05</span></td><td>Skull Crushers (EZ Bar)</td><td><span class="badge b-push">3 × 10–12</span></td></tr>
+          <tr><td><span class="ex-num">06</span></td><td>One-Arm Cable Pushdown</td><td><span class="badge b-push">2 × 10–12 ea.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="core-block"><div class="core-icon">⬡</div><div><div class="core-ttl">Core Finisher</div><div class="core-txt">Pallof Press + Dead Bug superset</div></div></div>
+  </div>
+
+  <!-- PULL B -->
+  <div class="panel" id="p-pull-b">
+    <div class="w-header">
+      <div class="w-title ct-pull"><small>Day 5 · Friday</small>PULL B — BACK THICKNESS</div>
+    </div>
+    <div class="ex-wrap">
+      <table class="ex-table">
+        <thead><tr><th>#</th><th>Exercise</th><th>Sets × Reps</th></tr></thead>
+        <tbody>
+          <tr><td><span class="ex-num">01</span></td><td>Barbell Row</td><td><span class="badge b-pull">3 × 6–8</span></td></tr>
+          <tr><td><span class="ex-num">02</span></td><td>Chest-Supported DB Row</td><td><span class="badge b-pull">3 × 10–12</span></td></tr>
+          <tr><td><span class="ex-num">03</span></td><td>Lat Pulldown</td><td><span class="badge b-pull">3 × 10–12</span></td></tr>
+          <tr><td><span class="ex-num">04</span></td><td>Reverse Pec Deck</td><td><span class="badge b-pull">3 × 12–15</span></td></tr>
+          <tr><td><span class="ex-num">05</span></td><td>Barbell Curl (EZ Bar)</td><td><span class="badge b-pull">3 × 10–12</span></td></tr>
+          <tr><td><span class="ex-num">06</span></td><td>Rope Hammer Curl</td><td><span class="badge b-pull">2 × 10–12</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- HIIT -->
+  <div class="panel" id="p-hiit">
+    <div class="w-header">
+      <div class="w-title ct-hiit"><small>Day 6 · Saturday</small>HOME HIIT — JUMP ROPE</div>
+    </div>
+    <div class="hiit-stats">
+      <div class="h-stat"><div class="h-num">3</div><div class="h-lbl">Min Warm-Up</div></div>
+      <div class="h-stat"><div class="h-num">12</div><div class="h-lbl">Rounds</div></div>
+      <div class="h-stat"><div class="h-num">30</div><div class="h-lbl">Sec Work</div></div>
+      <div class="h-stat"><div class="h-num">30</div><div class="h-lbl">Sec Rest</div></div>
+      <div class="h-stat"><div class="h-num">~20</div><div class="h-lbl">Total Min</div></div>
+    </div>
+    <div class="s-label" style="margin-bottom:14px;">12 Intervals</div>
+    <div class="interval-row" id="ivRow"></div>
+    <div class="iv-legend">
+      <div class="iv-lbl"><div class="iv-dot" style="background:var(--hiit)"></div>Work</div>
+      <div class="iv-lbl"><div class="iv-dot" style="background:var(--border)"></div>Rest</div>
+    </div>
+  </div>
+</section>
+
+<!-- Mobile Bottom Tabs -->
+<nav class="mob-tabs" aria-label="Mobile Workout Navigation">
+  <div class="mob-tabs-inner">
+    <button class="mob-tab push on" onclick="sw('push-a',this,true)" aria-label="Push A">Push A</button>
+    <button class="mob-tab pull" onclick="sw('pull-a',this,true)" aria-label="Pull A">Pull A</button>
+    <button class="mob-tab legs" onclick="sw('legs',this,true)" aria-label="Legs">Legs</button>
+    <button class="mob-tab push" onclick="sw('push-b',this,true)" aria-label="Push B">Push B</button>
+    <button class="mob-tab pull" onclick="sw('pull-b',this,true)" aria-label="Pull B">Pull B</button>
+    <button class="mob-tab hiit" onclick="sw('hiit',this,true)" aria-label="HIIT">HIIT</button>
+  </div>
+</nav>
+
+<div class="hr"></div>
+
+<!-- VOLUME -->
+<section class="volume" id="volume" aria-label="Weekly Training Volume">
+  <div class="s-label rv">Weekly Training Volume</div>
+  <div class="s-title rv d1">MUSCLE GROUP SETS</div>
+
+  <!-- 
+    UPDATED VOLUME BREAKDOWN:
+    Chest: Push A (incline 4 + flat 3 + db press 3 + cable fly 3) = 13 + Push B (incline smith 3 + pec deck 3) = 6 → TOTAL 19
+    Back: Pull A (pullups 3 + cable row 3 + straight arm pulldown 3) = 9 + Pull B (BB row 3 + chest row 3 + lat pulldown 3) = 9 → TOTAL 18
+    Shoulders: Push A (lat raise 3) = 3 + Push B (OHP 3 + machine lat 4) = 7 + Pull A (face pull 3) = 3 + Pull B (rev pec deck 3) = 3 → TOTAL 16
+    Biceps: Pull A (pullups-indirect + incline curl 3 + hammer 2) = 5 direct + Pull B (BB curl 3 + rope hammer 2) = 5 → TOTAL 10
+    Triceps: Push A (OH ext 3 + pushdown 2) = 5 + Push B (skull 3 + one-arm pushdown 2) = 5 → TOTAL 10
+    Quads: Legs (squat 3 + hack squat 3 + leg ext 2) = 8
+    Hamstrings: Legs (RDL 3 + leg curl 2) = 5
+    Glutes: Legs (hip thrust 3 + abductor 2) = 5
+    Calves: Legs (standing 3 + seated 2) = 5
+  -->
+
+  <div class="vol-list rv d2" id="volList">
+    <div class="vol-row"><div class="vm">Chest</div><div class="vt"><div class="vf chest" data-w="90.5"></div></div><div class="vn">19</div></div>
+    <div class="vol-row"><div class="vm">Back</div><div class="vt"><div class="vf back" data-w="85.7"></div></div><div class="vn">18</div></div>
+    <div class="vol-row"><div class="vm">Shoulders</div><div class="vt"><div class="vf shoulders" data-w="76.2"></div></div><div class="vn">16</div></div>
+    <div class="vol-row"><div class="vm">Biceps</div><div class="vt"><div class="vf biceps" data-w="47.6"></div></div><div class="vn">10</div></div>
+    <div class="vol-row"><div class="vm">Triceps</div><div class="vt"><div class="vf triceps" data-w="47.6"></div></div><div class="vn">10</div></div>
+    <div class="vol-row"><div class="vm">Quads</div><div class="vt"><div class="vf quads" data-w="38.1"></div></div><div class="vn">8</div></div>
+    <div class="vol-row"><div class="vm">Hamstrings</div><div class="vt"><div class="vf hams" data-w="23.8"></div></div><div class="vn">5</div></div>
+    <div class="vol-row"><div class="vm">Glutes</div><div class="vt"><div class="vf glutes" data-w="23.8"></div></div><div class="vn">5</div></div>
+    <div class="vol-row"><div class="vm">Calves</div><div class="vt"><div class="vf calves" data-w="23.8"></div></div><div class="vn">5</div></div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- PROGRESSION -->
+<section class="progression" id="progression" aria-label="Progression System">
+  <div class="s-label rv">Progression System</div>
+  <div class="s-title rv d1">5-WEEK CYCLE</div>
+
+  <div class="prog-grid rv d2">
+    <div class="pw pw-1">
+      <div class="pw-n">W1</div>
+      <div class="pw-l">Baseline</div>
+      <div class="pw-rpe">RPE 7</div>
+      <p class="pw-p">Set baseline weights. Focus on perfect form and tempo.</p>
+    </div>
+    <div class="pw pw-2">
+      <div class="pw-n">W2</div>
+      <div class="pw-l">Rep Increase</div>
+      <div class="pw-rpe">RPE 7–8</div>
+      <p class="pw-p">Same weight. Push to the top of rep ranges.</p>
+    </div>
+    <div class="pw pw-3">
+      <div class="pw-n">W3</div>
+      <div class="pw-l">Load Increase</div>
+      <div class="pw-rpe">RPE 8</div>
+      <p class="pw-p">+2.5kg bar · +1–2kg dumbbells. New stimulus.</p>
+    </div>
+    <div class="pw pw-4">
+      <div class="pw-n">W4</div>
+      <div class="pw-l">Peak Effort</div>
+      <div class="pw-rpe">RPE 9</div>
+      <p class="pw-p">Max intensity. Leave everything in the gym.</p>
+    </div>
+    <div class="pw pw-5">
+      <div class="pw-n">W5</div>
+      <div class="pw-l">Deload</div>
+      <div class="pw-rpe">RPE 5–6</div>
+      <p class="pw-p">Recover. Adapt. Prepare for next cycle.</p>
+    </div>
+  </div>
+
+  <div class="s-label rv" style="margin-bottom:20px;">Deload Parameters</div>
+  <div class="deload rv d1">
+    <div>
+      <div class="dl-lbl">Weight Used</div>
+      <div class="dl-val">50–60%</div>
+      <div class="dl-note">of Week 4 working weight</div>
+    </div>
+    <div>
+      <div class="dl-lbl">Total Volume</div>
+      <div class="dl-val">50%</div>
+      <div class="dl-note">of normal working sets</div>
+    </div>
+    <div>
+      <div class="dl-lbl">Intensity</div>
+      <div class="dl-val">RPE 5–6</div>
+      <div class="dl-note">comfortable effort only</div>
+    </div>
+    <div>
+      <div class="dl-lbl">Cardio</div>
+      <div class="dl-val">WALK</div>
+      <div class="dl-note">replace HIIT with easy walk</div>
+    </div>
+  </div>
+</section>
+
+<footer aria-label="Footer">
+  <div class="foot-brand">MAINAK'S <span>V-TAPER</span> PROGRAM</div>
+  <div class="foot-sub">PPLPP · 5 Days · Hypertrophy · Progressive Overload</div>
+</footer>
+
+<script>
+// Keyboard navigation for tabs
+document.querySelectorAll('.dtab').forEach((tab, idx, arr) => {
+  tab.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      const next = arr[(idx + 1) % arr.length];
+      next.focus();
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      const prev = arr[(idx - 1 + arr.length) % arr.length];
+      prev.focus();
+    }
+  });
+});
+/* ─── PRELOADER ─── */
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('pre').classList.add('gone'), 1900);
+  setTimeout(() => {
+    ['he','hh1','hp','hc'].forEach(id => document.getElementById(id)?.classList.add('in'));
+  }, 1950);
+});
+
+/* ─── CURSOR ─── */
+const cd = document.getElementById('cd'), cr = document.getElementById('cr');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cd.style.left = mx+'px'; cd.style.top = my+'px';
+});
+(function raf() {
+  rx += (mx-rx)*0.14; ry += (my-ry)*0.14;
+  cr.style.left = rx+'px'; cr.style.top = ry+'px';
+  requestAnimationFrame(raf);
+})();
+document.querySelectorAll('a,button,.d-card,.ov-c,.pw,.h-stat,.pill,.iv').forEach(el => {
+  el.addEventListener('mouseenter', () => cr.classList.add('big'));
+  el.addEventListener('mouseleave', () => cr.classList.remove('big'));
+});
+
+/* ─── TABS ─── */
+function sw(id, btn, isMob=false) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+  document.getElementById('p-'+id)?.classList.add('on');
+
+  if (!isMob) {
+    document.querySelectorAll('.dtab').forEach(b => b.classList.remove('on'));
+    document.querySelectorAll('.mob-tab').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    // sync mob tab
+    const mt = document.querySelector(`.mob-tab[onclick*="${id}"]`);
+    if(mt) mt.classList.add('on');
+  } else {
+    document.querySelectorAll('.mob-tab').forEach(b => b.classList.remove('on'));
+    document.querySelectorAll('.dtab').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    const dt = document.querySelector(`.dtab[onclick*="${id}"]`);
+    if(dt) dt.classList.add('on');
+  }
+
+  // scroll to workouts section on mobile
+  if(isMob && window.innerWidth < 640) {
+    document.getElementById('workouts').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+}
+
+/* ─── HIIT INTERVALS ─── */
+const ivRow = document.getElementById('ivRow');
+for(let i=1; i<=12; i++) {
+  const work = document.createElement('div');
+  work.className = 'iv';
+  work.textContent = i;
+  work.style.animationDelay = (i*0.055)+'s';
+  ivRow.appendChild(work);
+}
+
+/* ─── SCROLL REVEAL ─── */
+const ro = new IntersectionObserver(es => {
+  es.forEach(e => { if(e.isIntersecting) e.target.classList.add('on'); });
+}, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.rv').forEach(el => ro.observe(el));
+
+/* ─── VOLUME BARS ─── */
+const vo = new IntersectionObserver(es => {
+  es.forEach(e => {
+    if(e.isIntersecting) {
+      e.target.querySelectorAll('.vf').forEach((f,i) => {
+        setTimeout(() => { f.style.width = f.dataset.w + '%'; }, i*90);
+      });
+      vo.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.25 });
+const vl = document.getElementById('volList');
+if(vl) vo.observe(vl);
+
+/* ─── HERO PARALLAX ─── */
+document.addEventListener('mousemove', e => {
+  const x = (e.clientX/innerWidth - 0.5)*2;
+  const y = (e.clientY/innerHeight - 0.5)*2;
+  document.querySelectorAll('.orb').forEach((o,i) => {
+    const s = (i+1)*18;
+    o.style.transform = `translate(${x*s}px,${y*s}px)`;
+  });
+});
+
+/* ─── ANCHOR smooth + offset ─── */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const t = document.querySelector(a.getAttribute('href'));
+    if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+});
+</script>
+</body>
+</html>
